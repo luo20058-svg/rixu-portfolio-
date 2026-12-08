@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f3">
+<title>日序 · 每日工作台</title>
+<style>
+:root{--bg:#f8f7f3;--paper:#fffefa;--ink:#292822;--muted:#6e6b61;--line:#e9e5dc;--accent:#a34631;--soft:#f7eae3;--green:#527254;--shadow:0 2px 6px #43301904}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select,a{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button svg,a svg,span.icon svg{width:18px;height:18px;vertical-align:middle;flex:none}button{border:0;background:none}a{color:inherit}.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.rail{position:sticky;top:0;height:100vh;background:#f3f1ea;border-right:1px solid #eae6dc;padding:29px 18px 20px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 8px;text-align:left;margin-bottom:44px}.brand mark{background:#ad513a;color:white;border-radius:12px;width:40px;height:40px;display:grid;place-items:center}.brand mark svg{width:24px;height:24px}.brand strong{font-size:22px;letter-spacing:.12em;line-height:1.12;display:block}.brand small{font-size:10px;letter-spacing:.15em;color:var(--muted)}.nav-title{color:var(--muted);font-size:11px;letter-spacing:.14em;margin:0 10px 10px}.nav{display:grid;gap:5px}.nav button{display:flex;gap:11px;align-items:center;text-align:left;padding:11px;border-radius:9px;color:#565249}.nav button:hover,.nav button[aria-current=page]{background:#eadfd5;color:#873d2c}.nav button[aria-current=page]{font-weight:700}.rail-foot{margin-top:auto;border-top:1px solid #e5e0d6;padding:15px 6px 0}.storage{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 3px}.storage strong,.storage small{display:block}.storage small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.status-dot{width:8px;height:8px;border-radius:50%;background:#779578;box-shadow:0 0 0 4px #e2e9dc;flex:none;margin:0 4px}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#f8f7f3}.crumb{font-weight:650;display:flex;align-items:center;gap:9px}.crumb .icon{color:#797367}.top-actions{display:flex;align-items:center;gap:10px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;padding:8px 12px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--paper);white-space:nowrap;text-decoration:none}.btn:hover,.icon-btn:hover{background:#f1ede4}.btn.primary{background:#a84b35;color:white;border-color:#a84b35}.btn.primary:hover{background:#883a29}.icon-btn{display:inline-grid;place-items:center;padding:6px;border-radius:7px;color:var(--muted)}.content{max-width:1500px;margin:auto;padding:28px 34px 40px}.hero{position:relative;isolation:isolate;overflow:hidden;background:#ede0d1;border:1px solid #ecdece;border-radius:16px;min-height:192px;display:flex;align-items:center;padding:26px 32px;margin-bottom:19px}.hero-art{position:absolute;inset:0 0 0 auto;width:51%;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 73% 48%,#edc5a9 0,transparent 67%)}.sun{position:absolute;right:20%;top:15%;height:108px;width:108px;border-radius:50%;background:linear-gradient(145deg,#d99977,#c16a50);box-shadow:inset 0 0 22px #a94e3240}.hill{position:absolute;width:89%;height:240px;border-radius:48%;transform:rotate(-18deg);right:-13%;top:62%;background:#a47761}.hill.two{background:#d7a081;right:7%;top:57%;transform:rotate(18deg)}.hill.three{background:#b98268;right:-22%;top:78%;transform:rotate(-9deg)}.ridge{position:absolute;right:4%;top:42%;width:93%;height:85%;border:1px solid #a35c4860;border-radius:50%;transform:rotate(-10deg)}.ridge.second{top:49%;right:9%}.hero-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff2 0 1px,transparent 1px 4px);opacity:.18;mask-image:linear-gradient(90deg,transparent,#000)}.hero time{font-size:12px;color:#794e3e;letter-spacing:.09em;font-weight:650}.hero h1{margin:5px 0 6px;font-size:clamp(29px,4vw,46px);font-weight:650;letter-spacing:-.04em;line-height:1.2}.hero p{color:#5e5046;margin:0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:13px 15px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}.metric .icon{background:#f3ebe0;color:#946745;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none}.metric:nth-child(2) .icon{background:#e9eee4;color:#577855}.metric:nth-child(3) .icon{background:#f3e7df;color:#a45b43}.metric div{display:grid;color:var(--muted);font-size:11px}.metric strong{font-size:22px;color:var(--ink);line-height:1.13;font-weight:650}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,322px);gap:18px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);min-width:0;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 17px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:16px;margin:0;line-height:1.3}.panel-head p{margin:4px 0 0;font-size:12px;color:var(--muted)}.task-group{padding:12px 17px 5px}.task-group+.task-group{border-top:1px solid var(--line)}.group-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:3px}.group-head i{width:8px;height:8px;border-radius:50%;background:var(--tone)}.group-head b{font-size:11px;background:#f3f1eb;color:var(--muted);padding:1px 6px;border-radius:5px}.group-head button{margin-left:auto}.task-row,.file-row{display:flex;align-items:center;gap:9px;padding:8px 0;min-width:0}.task-row+.task-row,.file-row+.file-row{border-top:1px solid #f1eee8}.task-name,.file-name{min-width:0;overflow-wrap:anywhere;flex:1}.task-name{cursor:pointer}.done .task-name{text-decoration:line-through;color:var(--muted)}input[type=checkbox]{appearance:none;width:17px;height:17px;border:1px solid #c9c3b6;border-radius:5px;margin:0;cursor:pointer;flex:none;background:var(--paper)}input[type=checkbox]:checked{background:#638061;border-color:#638061}input[type=checkbox]:checked:after{content:"✓";display:block;color:white;text-align:center;font-size:12px;line-height:15px}.empty{padding:10px 0 14px;color:var(--muted);font-size:12px;margin:0}.calendar{padding:11px 15px 14px}.cal-nav{display:flex;align-items:center;gap:3px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:3px}.weekday{font-size:11px;color:var(--muted);padding:5px 0}.day{position:relative;min-height:33px;border-radius:7px;font-size:12px;padding:4px 0 6px}.day:hover{background:#f4e9e0}.day.other{color:#837e72}.day.today{box-shadow:inset 0 0 0 1px #d49b88}.day.selected{background:#a84b35;color:white}.day.has-tasks:after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}.cal-foot{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.text-btn{color:var(--accent);padding:3px 0;font-weight:650}.panel-body{padding:9px 17px 13px}.file-row .icon{color:#a26a4a}.file-name small{display:block;color:var(--muted);font-size:11px}.file-name a{text-decoration:none}.file-name a:hover{text-decoration:underline}.drop{display:grid;text-align:center;place-items:center;gap:5px;width:100%;border:1px dashed #d9cfc1;border-radius:9px;background:#fcfaf5;margin:6px 0 3px;padding:16px 8px;color:#6f6255}.drop:hover{background:#f5ede3}.drop small{font-size:11px;color:var(--muted)}.subdued{color:var(--muted);font-size:12px}.sample{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}.wide .calendar{max-width:700px;margin:auto}.wide .day{min-height:55px;font-size:15px}.wide .panel-body{padding:14px 17px}.wide .file-row{padding:13px 0}.top-date{color:var(--muted);font-size:12px;white-space:nowrap}.filter{max-width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--paper);color:var(--ink)}.notice{margin:0 0 15px;padding:10px 13px;border:1px solid #e3c2b5;border-radius:8px;background:#f8ebe5;color:#7b3626}.toast{position:fixed;bottom:20px;right:20px;max-width:calc(100vw - 40px);background:#363029;color:white;border-radius:9px;padding:10px 14px;box-shadow:0 5px 25px #0002;z-index:4}.toast:empty{display:none}dialog{width:min(440px,calc(100vw - 28px));border:1px solid var(--line);border-radius:15px;padding:22px;background:var(--paper);color:var(--ink);box-shadow:0 20px 90px #35271f33}dialog::backdrop{background:#31251e65}dialog h2{margin:0 0 15px;font-size:19px}dialog form{display:grid;gap:12px}dialog label{display:grid;gap:5px;font-weight:650}dialog input,dialog select{width:100%;padding:8px;border:1px solid #d5cec1;border-radius:7px;color:var(--ink);background:var(--paper)}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:5px;flex-wrap:wrap}.danger{color:#a33827}.hidden,[hidden]{display:none!important}
+@media(max-width:1050px){.shell{grid-template-columns:178px minmax(0,1fr)}.top,.content{padding-left:22px;padding-right:22px}.rail{padding-left:13px;padding-right:13px}.columns{grid-template-columns:minmax(0,1fr) 265px}}
+@media(max-width:790px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;padding:9px 12px;border-right:0;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{margin:0 6px 0 0;padding:0;gap:7px}.brand mark{width:32px;height:32px;border-radius:8px}.brand strong{font-size:17px}.brand small,.nav-title,.storage small{display:none}.nav{display:flex;gap:2px;flex-wrap:wrap}.nav button{padding:7px;gap:5px;font-size:12px}.nav button svg{width:15px;height:15px}.rail-foot{margin:0 0 0 auto;border:0;padding:0}.storage{font-size:11px}.top{height:55px}.content{padding-top:17px}}
+@media(max-width:580px){.columns{grid-template-columns:1fr}.hero{padding:19px;min-height:150px}.hero-art{width:56%;opacity:.65}.sun{width:66px;height:66px}.top,.content{padding-left:13px;padding-right:13px}.top-date{display:none}.metrics{gap:6px}.metric{padding:9px 6px;gap:5px}.metric .icon{width:26px;height:26px}.metric .icon svg{width:14px;height:14px}.metric strong{font-size:18px}.panel-head{padding:13px}.file-row{flex-wrap:wrap}}
+.ai-settings{margin:0 0 7px;width:100%;justify-content:flex-start}.import-rows{max-height:45vh;overflow:auto;display:grid;gap:9px}.import-rows label span{overflow-wrap:anywhere}@media(max-width:790px){.ai-settings{width:auto;margin:0 4px 0 0;font-size:11px}.rail-foot{display:flex;align-items:center}}
+/* Motion references: motion-prompt 017, 015, 072 and 081. */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:iris .7s cubic-bezier(.65,0,.35,1) both}
+@keyframes iris{from{clip-path:circle(0 at var(--iris-x,50%) var(--iris-y,50%))}to{clip-path:circle(150vmax at var(--iris-x,50%) var(--iris-y,50%))}}
+@keyframes empty-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.motion-empty{animation:empty-in .35s linear both}
+.trash-empty{display:grid;justify-items:center;gap:7px;padding:24px 8px}
+.trash-empty .icon{color:var(--accent)}
+.drop,.metric{transition:transform .3s cubic-bezier(.215,.61,.355,1),box-shadow .3s cubic-bezier(.215,.61,.355,1)}
+@media(hover:hover) and (pointer:fine){.drop:hover,.metric:hover{transform:translateY(-8px);box-shadow:0 12px 22px #4833262b}}
+.drop:focus-visible{transform:translateY(-8px);box-shadow:0 12px 22px #4833262b}
+.particle-layer{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.particle-layer i{position:absolute;display:block;width:var(--size);height:var(--size);background:var(--color)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),.motion-empty{animation:none!important}.drop,.metric{transition:none;transform:none!important}}
+ .folder-bar,.date-range,.import-file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.folder-bar{justify-content:space-between;padding:6px 0 12px}.folder-bar label{display:flex;align-items:center;gap:7px}
+.date-range label,.import-file label{flex:1;min-width:120px}.import-file{border-bottom:1px solid var(--line);padding-bottom:10px}.import-file strong{width:100%;overflow-wrap:anywhere}
+.form-hint{margin:0}.task-dates{display:block;color:var(--muted);font-size:11px}
+.research-hero{min-height:154px}.research-hero h1{font-size:clamp(26px,3.5vw,38px)}
+.group-head h3{margin:0;font:inherit}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 6px}
+.topic-single,.topic-populated{grid-column:1/-1}.topic-single{grid-template-columns:1fr}
+.task-topic h4{font-size:12px;margin:6px 0 0;color:var(--muted)}
+.topic-button{width:100%;display:flex;align-items:center;gap:5px;text-align:left;background:#f6f3ed;border-radius:7px;padding:6px;font-size:12px;font-weight:650}
+.topic-button:hover{background:#efe6db}.topic-button small{color:var(--muted);font-size:10px}.topic-button svg{width:13px;height:13px;margin-left:auto}
+.topic-dot{width:6px;height:6px;border-radius:50%;background:var(--tone);flex:none}
+.day{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;min-height:40px}
+.day-emojis{font-size:clamp(8px,1vw,10px);line-height:1.15;letter-spacing:-.12em;white-space:nowrap}
+.wide .day-emojis{font-size:14px;letter-spacing:0}.calendar-stickers{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;color:var(--muted);font-size:12px}
+.sticker-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sticker-grid button{border:1px solid var(--line);border-radius:8px;background:#f8f6ef;font-size:22px;padding:4px;min-height:40px}
+.sticker-grid button:hover,.sticker-grid button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
+@media(max-width:500px){.topic-dot{display:none}}
+.widget-launch{padding-inline:8px}@media(max-width:650px){.widget-launch{width:34px;padding:5px}.widget-launch span{display:none}}
+.file-drop-hint{overflow-wrap:anywhere}.file-drop-hint small{max-width:100%}
+[data-file-drop].file-drop-active{outline:2px dashed var(--accent);outline-offset:-4px;background:var(--soft)}
+[data-file-drop].file-drop-active .file-drop-hint{border-color:var(--accent);background:var(--soft)}
+</style>
+<link rel="stylesheet" href="./reader.css">
+<link rel="stylesheet" href="./references.css">
+<link rel="stylesheet" href="./scenery.css">
+<script>
+try {
+ const saved=localStorage.getItem('rixu-scenery');
+ document.documentElement.dataset.scenery=['rail','orchard','lake','mist','classic'].includes(saved)?saved:'rail';
+ document.documentElement.dataset.sceneryMotion=localStorage.getItem('rixu-scenery-motion')==='off'?'off':'on';
+} catch {document.documentElement.dataset.scenery='rail'}
+</script>
+</head>
+<body>
+<div class="shell">
+ <aside class="rail">
+  <button class="brand" data-view="desk"><mark><span class="icon" data-icon="sun"></span></mark><span><strong>日序</strong><small>DAILY DESK</small></span></button>
+  <p class="nav-title">工作空间</p>
+  <nav class="nav" aria-label="工作空间">
+   <button data-view="desk" data-icon="grid">工作台</button><button data-view="research" data-icon="research">科研</button><button data-view="calendar" data-icon="calendar">日历</button><button data-view="files" data-icon="folder">文件管理</button><button data-view="papers" data-icon="book">常用论文</button><button data-view="trash" data-icon="trash">回收站</button>
+  </nav>
+  <div class="rail-foot"><button class="btn ai-settings" data-action="ai-settings" data-icon="spark">AI 分类设置</button><button class="storage" data-action="storage"><i class="status-dot"></i><span><strong>本地存储</strong><small id="storage-label">正在读取</small></span><span class="icon" data-icon="settings"></span></button></div>
+ </aside>
+ <main>
+  <header class="top"><div class="crumb"><span class="icon" data-icon="grid"></span><span id="crumb"></span></div><div class="top-actions"><span class="top-date" id="top-date"></span><button class="btn widget-launch" data-action="desktop-widget" data-icon="widget" aria-label="打开桌面浮窗" title="桌面浮窗" hidden><span>浮窗</span></button><button class="btn scenery-action" data-action="scenery" data-icon="scenery" title="更换背景" aria-label="更换背景"><span>背景</span></button><button class="btn primary" data-action="add" data-icon="plus">新建任务</button></div></header>
+  <div class="content"><p class="notice" id="notice" hidden></p><div id="view" aria-busy="true"></div></div>
+ </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" role="status" id="toast"></div>
+<script>
+'use strict';
+const paths={
+ widget:'<rect x="3" y="4" width="18" height="13" rx="2"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="white"/>',
+ scenery:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="15" cy="9" r="1.5"/>',
+ research:'<path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M8 15h8"/>',
+ book:'<path d="M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z"/>',
+ spark:'<path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>',
+ settings:'<path d="M4 7h16M4 12h16M4 17h16"/><path d="M8 5v4m8 1v4m-6 1v4"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>', left:'<path d="m15 6-6 6 6 6"/>', right:'<path d="m9 6 6 6-6 6"/>',
+ check:'<path d="m5 12 4 4L19 6"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1m-1 6h1m-1 6h1"/>',
+ edit:'<path d="m4 20 4-1L20 7l-3-3L5 16zM15 6l3 3"/>', file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/>',
+ upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>', down:'<path d="M12 4v12m-4-4 4 4 4-4M4 17v3h16v-3"/>', move:'<path d="M4 7h13m-4-4 4 4-4 4m7 6H7m4-4-4 4 4 4"/>'
+};
+const icon=(name)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
+const glyph=name=>`<span class="icon">${icon(name)}</span>`;
+const el=s=>document.querySelector(s);
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const asDate=s=>{
+ const date=new Date(0);
+ date.setHours(0,0,0,0);
+ date.setFullYear(Number(s.slice(0,4)),Number(s.slice(5,7))-1,Number(s.slice(8,10)));
+ return date;
+};
+const longDate=s=>asDate(s).toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+const sections=[{name:'重点任务',color:'#b15b45'},{name:'常规事务',color:'#8b784c'},{name:'待跟进',color:'#688165'},{name:'科研',color:'#706499'},{name:'学习',color:'#4d7782'},{name:'英语',color:'#a16a68'}];
+const priorities=sections.slice(0,3);
+const topics=sections.slice(3);
+const topicNames=topics.map(({name})=>name);
+const taskPriority=task=>priorities.some(({name})=>name===task.section)?task.section:'常规事务';
+const taskTopic=task=>topicNames.includes(task.topic)?task.topic:topicNames.includes(task.section)?task.section:'';
+const emojis=[
+ ['⭐','重点'],['📌','标记'],['🧪','实验'],['🔬','科研'],['🧬','研究'],['📄','论文'],
+ ['📚','学习'],['✍️','写作'],['🎧','听力'],['🗣️','口语'],['💡','灵感'],['🧠','思考'],
+ ['✅','完成'],['🎯','目标'],['🔥','冲刺'],['🏆','成果'],['📅','日程'],['⏰','提醒'],
+ ['☕','休息'],['🌿','放松'],['🎉','庆祝'],['💪','加油'],['😊','开心'],['❤️','喜欢']
+];
+const emojiLabels=new Map(emojis);
+let calendarStickers={};
+const dayEmojis=date=>Array.isArray(calendarStickers[date])?[...new Set(calendarStickers[date].filter(value=>emojiLabels.has(value)))].slice(0,3):[];
+const paperSection='常用论文';
+const fileSections=[...sections.map(s=>s.name),paperSection];
+const views={desk:'工作台',research:'科研工作空间',calendar:'日历',files:'文件管理',papers:'常用论文',trash:'回收站'};
+const viewIcons={desk:'grid',research:'research',calendar:'calendar',files:'folder',papers:'book',trash:'trash'};
+const today=()=>iso(new Date());
+// Selection includes four verified excerpts from the open Chinese Poetry corpus.
+// https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/论语/lunyu.json
+// Film lines are short original Chinese translations from the cited works.
+const dailyQuotes=[
+ ["人生如逆旅，我亦是行人。","苏轼 · 《临江仙·送钱穆父》"],
+ ["行到水穷处，坐看云起时。","王维 · 《终南别业》"],
+ ["工欲善其事，必先利其器。","孔子 · 《论语·卫灵公》"],
+ ["长风破浪会有时，直挂云帆济沧海。","李白 · 《行路难·其一》"],
+ ["问渠那得清如许？为有源头活水来。","朱熹 · 《观书有感·其一》"],
+ ["不积跬步，无以至千里；不积小流，无以成江海。","《荀子·劝学》"],
+ ["我们选择做这些事，是因为它们艰难。","约翰·肯尼迪 · 1962 年莱斯大学演讲节译"],
+ ["要么忙着活，要么忙着死。","《肖申克的救赎》台词节译"],
+ ["山重水复疑无路，柳暗花明又一村。","陆游 · 《游山西村》"],
+ ["知是行之始，行是知之成。","王阳明 · 《传习录》"],
+ ["做，或不做；没有“试试看”。","尤达 · 《星球大战：帝国反击战》台词节译"],
+ ["其实地上本没有路，走的人多了，也便成了路。","鲁迅 · 《故乡》"],
+ ["千磨万击还坚劲，任尔东西南北风。","郑燮 · 《竹石》"],
+ ["没有地方比得上家。","多萝茜 · 《绿野仙踪》台词节译"],
+ ["士不可以不弘毅，任重而道远。","曾子 · 《论语·泰伯》"],
+ ["博学之，审问之，慎思之，明辨之，笃行之。","《礼记·中庸》"],
+ ["我走进林中，因为我想有意识地生活。","亨利·戴维·梭罗 · 《瓦尔登湖》节译"],
+ ["沉舟侧畔千帆过，病树前头万木春。","刘禹锡 · 《酬乐天扬州初逢席上见赠》"],
+ ["学而不思则罔，思而不学则殆。","孔子 · 《论语·为政》"],
+ ["抓住今天，让你们的人生非凡。","基廷 · 《死亡诗社》台词节译"],
+ ["苟日新，日日新，又日新。","《礼记·大学》"],
+ ["路漫漫其修远兮，吾将上下而求索。","屈原 · 《离骚》"],
+ ["君子求诸己，小人求诸人。","孔子 · 《论语·卫灵公》"],
+ ["胜人者有力，自胜者强。","《道德经》第三十三章"],
+ ["我们要决定的，是如何度过交给我们的时间。","甘道夫 · 《指环王：护戒使者》台词节译"],
+ ["锲而不舍，金石可镂。","《荀子·劝学》"],
+ ["纸上得来终觉浅，绝知此事要躬行。","陆游 · 《冬夜读书示子聿》"],
+ ["仰天大笑出门去，我辈岂是蓬蒿人。","李白 · 《南陵别儿童入京》"],
+ ["欲穷千里目，更上一层楼。","王之涣 · 《登鹳雀楼》"],
+ ["天行健，君子以自强不息。","《周易·乾卦》"],
+ ["莫听穿林打叶声，何妨吟啸且徐行。","苏轼 · 《定风波》"]
+];
+function quoteForDay(date){
+ // Use the local calendar date, then count calendar days in UTC so DST cannot skip a quote.
+ const day=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
+ return dailyQuotes[((day%dailyQuotes.length)+dailyQuotes.length)%dailyQuotes.length];
+}
+let quoteDay=today(), quoteClock;
+function refreshDailyQuote(){
+ clearTimeout(quoteClock);
+ const now=new Date(), current=iso(now), previous=quoteDay;
+ quoteDay=current;
+ if(previous!==current&&store&&view==='desk'&&selected===previous&&!el('#dialog').open){
+  selected=current;month=asDate(current);render();
+ }
+ const quote=el('#cover-quote');
+ if(quote){
+  const [text,source]=quoteForDay(now);
+  quote.textContent=text;
+  el('#cover-quote-source').textContent='—— '+source;
+ }
+ const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+ quoteClock=setTimeout(refreshDailyQuote,Math.max(0,midnight-now)+50);
+ if(previous!==current)publishWidget();
+}
+const inRange=(task,date)=>task.date<=date&&date<=(task.endDate||task.date);
+const folderFilters={files:null,papers:null};
+let shelves={files:[],papers:[]}, yuque={status:'idle',repos:[],docs:[]};
+let selected=today(), month=asDate(selected), view='desk', store, base, directory, tasks=[], files=[], trash=[], sample=false, operation=false, filter='all', timer;
+const controls=(action,name,label,attrs='')=>`<button type="button" class="icon-btn" title="${label}" aria-label="${label}" data-action="${action}" ${attrs}>${icon(name)}</button>`;
+function toast(message){el('#toast').textContent=message;clearTimeout(timer);timer=setTimeout(()=>el('#toast').textContent='',3200)}
+function error(err){if(err.name!=='AbortError')toast(err.message||'操作失败，请重试。')}
+async function run(action){if(operation)return;operation=true;try{await action()}catch(err){error(err)}finally{operation=false}}
+async function getDir(parent,names,create=false){for(const name of names)parent=await parent.getDirectoryHandle(name,{create});return parent}
+async function readJson(parent,name,fallback){
+ try{return JSON.parse(await (await (await parent.getFileHandle(name)).getFile()).text())}
+ catch(err){if(err.name==='NotFoundError')return fallback;throw err}
+}
+async function write(parent,name,data){
+ const handle=await parent.getFileHandle(name,{create:true});
+ const out=await handle.createWritable();
+ try{await out.write(data);await out.close()}catch(err){await out.abort().catch(()=>{});throw err}
+}
+const writeJson=(parent,name,data)=>write(parent,name,JSON.stringify(data,null,2)+'\n');
+async function uniqueName(parent,name){
+ const dot=name.lastIndexOf('.');
+ const stem=dot>0?name.slice(0,dot):name, ext=dot>0?name.slice(dot):'';
+ let candidate=name;
+ for(let n=2;;n++){
+  try{await parent.getFileHandle(candidate)}
+  catch(err){if(err.name==='NotFoundError')return candidate;if(err.name!=='TypeMismatchError')throw err}
+  candidate=`${stem} (${n})${ext}`;
+ }
+}
+async function transfer(from,name,to,newName){
+ const actual=await uniqueName(to,newName);
+ try{
+  await write(to,actual,await (await from.getFileHandle(name)).getFile());
+ }catch(err){await to.removeEntry(actual).catch(()=>{});throw err}
+ try{await from.removeEntry(name)}catch(err){await to.removeEntry(actual).catch(()=>{});throw err}
+ return actual;
+}
+async function saveTasks(next){await writeJson(store,'任务.json',next);tasks=next;render()}
+const categoryArea='分类目录';
+const areaFor=section=>section===paperSection?'papers':'files';
+async function libraryFiles(group,active,date,section,shelf){
+ for await(const [name,handle] of group.entries()){
+  if(handle.kind==='file')active.push({date,section,shelf,name,parent:group,handle});
+ }
+}
+async function scanDated(parent,active,shelf=''){
+ for await(const [date,day] of parent.entries()){
+  if(day.kind!=='directory'||!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;
+  for(const {name:section} of sections){
+   try{await libraryFiles(await day.getDirectoryHandle(section),active,date,section,shelf)}
+   catch(err){if(!['NotFoundError','TypeMismatchError'].includes(err.name))throw err}
+  }
+ }
+}
+async function scan(root){
+ const active=[], deleted=[], found={files:[],papers:[]};
+ const folders=await getDir(root,['文件'],true), bin=await getDir(root,['回收站'],true);
+ await scanDated(folders,active);
+ const categorised=await getDir(folders,[categoryArea],true);
+ for await(const [name,dir] of categorised.entries()){
+  if(dir.kind==='directory'){found.files.push(name);await scanDated(dir,active,name)}
+ }
+ const library=await getDir(root,[paperSection],true);
+ await libraryFiles(library,active,'',paperSection,'');
+ for await(const [name,dir] of library.entries()){
+  if(dir.kind==='directory'){found.papers.push(name);await libraryFiles(dir,active,'',paperSection,name)}
+ }
+ for(const group of Object.values(found))group.sort((a,b)=>a.localeCompare(b,'zh'));
+ for await(const [id,entry] of bin.entries()){
+  if(entry.kind!=='directory')continue;
+  const meta=await readJson(entry,'位置.json',null);
+  if(!meta||!fileSections.includes(meta.section)||(meta.section!==paperSection&&!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)))continue;
+  const payload=await getDir(entry,['内容']).catch(err=>{if(err.name==='NotFoundError')return null;throw err});
+  if(!payload)continue;
+  for await(const [name,handle] of payload.entries())if(handle.kind==='file')deleted.push({...meta,id,name,handle,parent:payload});
+ }
+ active.sort((a,b)=>b.date.localeCompare(a.date)||a.name.localeCompare(b.name,'zh'));
+ deleted.sort((a,b)=>b.deletedAt-a.deletedAt);
+ return {active,deleted,found};
+}
+async function refresh(){const data=await scan(store);files=data.active;trash=data.deleted;shelves=data.found;render()}
+function makeDemo(){return [
+ ['确认本周工作重点',0,false],['整理项目资料与会议纪要',0,true],['处理邮件并更新工作进度',1,false],['汇总今日待沟通事项',2,false]
+ ].map(([title,group,done])=>({id:crypto.randomUUID(),date:today(),title,section:sections[group].name,done,demo:true}))}
+async function activate(root,folder){
+ const next=await getDir(root,['日序工作台'],true);
+ let entries=await readJson(next,'任务.json',null);
+ if(entries===null){entries=folder?[]:makeDemo();await writeJson(next,'任务.json',entries)}
+ if(!Array.isArray(entries))throw new Error('任务.json 格式有误，请检查工作台目录。');
+ const data=await scan(next);
+ const stickers=await readJson(next,'日历贴纸.json',{});
+ calendarStickers=stickers&&typeof stickers==='object'&&!Array.isArray(stickers)?stickers:{};
+ store=next;directory=folder;tasks=entries;folderFilters.files=null;folderFilters.papers=null;files=data.active;trash=data.deleted;shelves=data.found;sample=tasks.some(t=>t.demo);render();
+}
+function config(mode,fn){return new Promise((resolve,reject)=>{
+ const open=indexedDB.open('rixu-settings',1);
+ open.onupgradeneeded=()=>open.result.createObjectStore('settings');
+ open.onerror=()=>reject(open.error);
+ open.onsuccess=()=>{
+  const db=open.result, tx=db.transaction('settings',mode), req=fn(tx.objectStore('settings'));
+  tx.oncomplete=()=>{db.close();resolve(req.result)};
+  tx.onabort=()=>{db.close();reject(tx.error)};
+ };
+})}
+function modal(title,body,submit,label='保存'){
+ const d=el('#dialog');
+ d.innerHTML=`<h2 id="dialog-title">${esc(title)}</h2><form>${body}<div class="actions"><button type="button" class="btn" data-action="close">${submit?'取消':'关闭'}</button>${submit?`<button class="btn primary" type="submit">${label}</button>`:''}</div></form>`;
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();if(!submit)return;const values=new FormData(e.currentTarget);run(async()=>{const next=await submit(values);if(d.open){d.close();next?.()}})};
+ if(!d.open)d.showModal();
+}
+function datesFor(date){return `<label>日期<input required type="date" name="date" value="${esc(date)}" min="0001-01-01" max="9999-12-31"></label>`}
+function taskDialog(task,section,topic){
+ const first=task?.date||selected;
+ const priority=task?taskPriority(task):section||'重点任务';
+ const subject=task?taskTopic(task):topic||(view==='research'?'科研':'');
+ modal(task?'编辑任务':'新建任务',`<label>任务名称<input name="title" required maxlength="160" autofocus value="${esc(task?.title)}" placeholder="输入任务名称"></label>
+ <div class="date-range"><label>开始日期<input required type="date" name="date" min="0001-01-01" max="9999-12-31" value="${esc(first)}"></label><label>结束日期<input type="date" name="endDate" min="${esc(first)}" max="9999-12-31" value="${esc(task?.endDate)}"></label></div>
+ <p class="subdued form-hint">结束日期留空时为单日任务。跨天任务共用完成状态。</p>
+ <div class="date-range"><label>任务优先级<select name="section">${priorities.map(({name})=>`<option ${priority===name?'selected':''}>${name}</option>`).join('')}</select></label>
+ <label>子类<select name="topic"><option value="">综合</option>${topics.map(({name})=>`<option ${subject===name?'selected':''}>${name}</option>`).join('')}</select></label></div>`,
+ async values=>{
+  const title=values.get('title').trim();
+  if(!title)throw new Error('请输入任务名称。');
+  const date=values.get('date'), endDate=values.get('endDate')||date;
+  if(endDate<date)throw new Error('结束日期应在开始日期或之后。');
+  const next={id:task?.id||crypto.randomUUID(),title,date,endDate,section:values.get('section'),topic:values.get('topic'),done:task?.done||false};
+  await saveTasks(task?tasks.map(t=>t.id===task.id?next:t):[...tasks,next]);
+  selected=date;month=asDate(date);if(view!=='research')view='desk';render();toast(task?'任务已更新':'任务已创建');
+ });
+ const start=el('#dialog input[name="date"]'), end=el('#dialog input[name="endDate"]');
+ start.addEventListener('change',()=>{end.min=start.value});
+}
+function taskRows(rows,showDates){
+ return rows.map(t=>`<div class="task-row ${t.done?'done':''}"><input type="checkbox" aria-label="完成任务 ${esc(t.title)}" id="t-${esc(t.id)}" data-task="${esc(t.id)}" ${t.done?'checked':''}><label class="task-name" for="t-${esc(t.id)}">${esc(t.title)}${(showDates||t.endDate&&t.endDate!==t.date)?`<small class="task-dates">${esc(t.date)}${t.endDate&&t.endDate!==t.date?' 至 '+esc(t.endDate):''}</small>`:''}</label>${controls('edit','edit','编辑任务',`data-id="${esc(t.id)}"`)}${controls('delete-task','trash','删除任务',`data-id="${esc(t.id)}"`)} </div>`).join('');
+}
+function taskPanel(list,only){
+ return `<section class="panel"><div class="panel-head"><div><h2>${only?'科研任务':'每日任务'}</h2><p>${only?'全部日期':longDate(selected)}</p></div><button class="btn" data-action="add" data-topic="${only||''}">${icon('plus')} 添加任务</button></div>
+ ${priorities.map(({name,color})=>{
+  const rows=list.filter(t=>taskPriority(t)===name);
+  const general=rows.filter(t=>!taskTopic(t));
+  const groups=topics.filter(topic=>!only||topic.name===only);
+  return `<section class="task-group" aria-label="${name}"><div class="group-head"><i style="--tone:${color}"></i><h3>${name}</h3><b>${rows.length}</b>${controls('add','plus','添加'+name,`data-section="${name}" data-topic="${only||''}"`)}</div>
+  ${general.length?`<div class="task-topic"><h4>综合</h4>${taskRows(general,only)}</div>`:''}
+  <div class="topic-grid ${only?'topic-single':''}">${groups.map(({name:topic,color:tone})=>{
+   const matches=rows.filter(t=>taskTopic(t)===topic);
+   return `<section class="task-topic ${matches.length?'topic-populated':''}"><button class="topic-button" data-action="add" data-section="${name}" data-topic="${topic}" aria-label="在${name}添加${topic}">
+   <span style="--tone:${tone}" class="topic-dot"></span><span>${topic}</span><small>${matches.length}</small>${icon('plus')}</button>${taskRows(matches,only)}</section>`;
+  }).join('')}</div></section>`;
+ }).join('')}</section>`;
+}
+function stickerDialog(date){
+ const chosen=new Set(dayEmojis(date));
+ modal('日历贴纸',`<p class="subdued form-hint">${longDate(date)} · 每天最多选 3 个。再次点击可取消。</p>
+ <div class="sticker-grid" role="group" aria-label="选择日历贴纸">${emojis.map(([emoji,label])=>`<button type="button" data-emoji="${emoji}" title="${label}" aria-label="${label} ${emoji}" aria-pressed="${chosen.has(emoji)}">${emoji}</button>`).join('')}</div>
+ <button class="text-btn" type="button" id="clear-stickers">清空当天贴纸</button>`,async()=>{
+  const next={...calendarStickers};
+  if(chosen.size)next[date]=[...chosen];else delete next[date];
+  await writeJson(store,'日历贴纸.json',next);
+  calendarStickers=next;render();toast(chosen.size?'日历贴纸已保存':'当天贴纸已清除');
+ });
+ const grid=el('.sticker-grid');
+ grid.onclick=event=>{
+  const button=event.target.closest('[data-emoji]');
+  if(!button)return;
+  const emoji=button.dataset.emoji;
+  if(chosen.has(emoji))chosen.delete(emoji);
+  else if(chosen.size===3){toast('每天最多选 3 个贴纸。');return}
+  else chosen.add(emoji);
+  button.setAttribute('aria-pressed',chosen.has(emoji));
+ };
+ el('#clear-stickers').onclick=()=>{
+  chosen.clear();
+  grid.querySelectorAll('[aria-pressed=true]').forEach(button=>button.setAttribute('aria-pressed','false'));
+ };
+}
+function calendarPanel(wide=false){
+ const first=new Date(month.getFullYear(),month.getMonth(),1);
+ const start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+ const cells=Array.from({length:42},(_,index)=>{
+  const d=new Date(start);d.setDate(start.getDate()+index);
+  const date=iso(d), active=date===selected, stickers=dayEmojis(date);
+  return `<button class="day ${d.getMonth()!==month.getMonth()?'other':''} ${date===today()?'today':''} ${active?'selected':''} ${tasks.some(t=>inRange(t,date))?'has-tasks':''}" data-action="date" data-date="${date}" aria-label="${date}"${stickers.length?` aria-description="${stickers.map(emoji=>emojiLabels.get(emoji)).join('、')}"`:''} aria-pressed="${active}"><span>${d.getDate()}</span>${stickers.length?`<span class="day-emojis" aria-hidden="true">${stickers.join('')}</span>`:''}</button>`;
+ }).join('');
+ return `<section class="panel ${wide?'wide':''}"><div class="panel-head"><h2>${month.getFullYear()}年 ${month.getMonth()+1}月</h2><div class="cal-nav">${controls('prev','left','上个月')}${controls('next','right','下个月')}</div></div><div class="calendar"><div class="days">${[...'一二三四五六日'].map(w=>`<span class="weekday">${w}</span>`).join('')}${cells}</div><div class="cal-foot"><span>当前选中 · ${longDate(selected)}</span><button class="text-btn" data-action="today">回到今天</button></div>
+ <div class="calendar-stickers"><span>${dayEmojis(selected).join(' ')||'暂无贴纸'}</span><button class="btn" data-action="stickers">${icon('plus')} ${dayEmojis(selected).length?'编辑贴纸':'添加贴纸'}</button></div></div></section>`;
+}
+function fileRows(list,deleted=false){
+ return list.map(f=>{
+  const index=(deleted?trash:files).indexOf(f);
+  const attr=`data-index="${index}"`;
+  const readable=!deleted&&f.section===paperSection&&/\.pdf$/i.test(f.name)&&location.protocol!=='file:';
+  return `<div class="file-row">${glyph('file')}<div class="file-name"><button class="text-btn" data-action="${readable?'paper-read':'download'}" ${attr} data-deleted="${deleted}" title="${readable?'阅读 PDF':'下载文件'}">${esc(f.name)}</button><small>${f.date?f.date+' · ':''}${esc(f.section)}${f.shelf?' · '+esc(f.shelf):''}</small></div>${deleted?`<button class="btn" data-action="restore" ${attr}>恢复</button>${controls('purge','trash','永久删除',attr)}`:`${readable?controls('paper-reference','book','文献档案',attr)+controls('download','down','下载 PDF',attr):''}${controls('move','move','移动或重命名',attr)}${controls('discard','trash','移入回收站',attr)}`}</div>`;
+ }).join('');
+}
+function folderBar(area){
+ const entries=shelves[area], current=folderFilters[area];
+ return `<div class="folder-bar"><label>目录 <select class="filter" aria-label="选择目录" data-folder-filter="${area}" required>
+ <option value="" ${current===null?'selected':''}>全部目录</option><option value="0" ${current===''?'selected':''}>默认目录</option>
+ ${entries.map((entry,index)=>`<option value="${index+1}" ${current===entry?'selected':''}>${esc(entry)}</option>`).join('')}</select></label>
+ <button class="btn" data-action="new-folder" data-area="${area}">${icon('plus')} 新建目录</button></div>`;
+}
+function inFolder(file,area){return folderFilters[area]===null||(file.shelf||'')===folderFilters[area]}
+function dropDestination(area){
+ const section=area==='papers'?paperSection:area==='research'?'科研':'常规事务';
+ const shelf=area==='papers'||area==='files'?folderFilters[area]||'':'';
+ const location=area==='papers'?[paperSection,shelf||'默认目录']:[shelf||'默认目录',selected,section];
+ return {date:selected,section,shelf,label:location.join(' / ')};
+}
+function dropHint(area,label){
+ return `<button class="drop file-drop-hint" data-action="import">${icon('upload')}<span>${label}</span><small>拖入即归档到 ${esc(dropDestination(area).label)}</small></button>`;
+}
+function filePanel(list,wide=false){
+ const area=wide?'files':'daily';
+ if(wide)list=list.filter(f=>inFolder(f,'files'));
+ return `<section class="panel ${wide?'wide':''}" data-file-drop="${area}"><div class="panel-head"><div><h2>${wide?'全部文件':'当日文件'}</h2><p>${wide?'按日期和任务分区归档，也可归入常用论文库':longDate(selected)}</p></div>${wide?`<button class="btn" data-action="import">${icon('upload')} 导入文件</button>`:`<button class="text-btn" data-view="files">查看全部</button>`}</div><div class="panel-body">${wide?`${folderBar('files')}<label class="subdued">显示 <select id="file-filter" class="filter"><option value="all" ${filter==='all'?'selected':''}>全部日期</option><option value="selected" ${filter==='selected'?'selected':''}>仅 ${selected}</option></select></label>`:''}
+ ${fileRows(list)}
+ ${dropHint(area,list.length?'拖拽或点击添加文件':'导入本地文件')}
+ </div></section>`;
+}
+function paperPanel(){
+ const list=files.filter(f=>f.section===paperSection&&inFolder(f,'papers'));
+ return `<section class="panel wide" data-file-drop="papers"><div class="panel-head"><div><h2>常用论文</h2><p>${list.length} 篇 · 跨日期查阅，集中存放</p></div><div class="paper-navigator-actions"><button class="btn" data-action="reference-library">${icon('book')} 文献档案库</button><button class="btn primary" data-action="import">${icon('upload')} 导入论文</button></div></div><div class="panel-body">${folderBar('papers')}${fileRows(list)}${dropHint('papers',list.length?'拖拽或点击添加论文':'导入常用论文')}</div></section>`;
+}
+function researchPanel(){
+ const researchTasks=tasks.filter(t=>taskTopic(t)==='科研').sort((a,b)=>a.date.localeCompare(b.date));
+ const researchFiles=files.filter(f=>f.section==='科研');
+ return `<div class="stack"><section class="hero research-hero"><div>${glyph('research')}<h1>科研工作空间</h1><p>跟进研究任务、整理科研文件、查看语雀知识库。</p></div></section>
+ <div class="columns"><div class="stack">${taskPanel(researchTasks,'科研')}
+ <section class="panel" data-file-drop="research"><div class="panel-head"><h2>科研文件</h2><button class="btn" data-action="import">${icon('upload')} 导入文件</button></div><div class="panel-body">${fileRows(researchFiles)}${dropHint('research','拖拽或点击添加科研文件')}</div></section>
+ </div><div class="stack">${yuquePanel()}</div></div></div>`;
+}
+function yuquePanel(){
+ const connected=yuque.status==='connected', current=yuque.book;
+ const body=!desktop?'<p class="subdued">在 Windows 桌面版连接语雀账号，即可在这里查看知识库和文档列表。</p>':
+ yuque.status==='idle'?'<p class="subdued">使用语雀个人 API Token 连接知识库。</p>':
+ yuque.status==='loading'?'<p class="subdued" role="status">正在读取语雀知识库…</p>':
+ yuque.status==='error'?`<p class="notice">${esc(yuque.message)}</p><button class="text-btn" data-action="yuque-refresh">重试</button>`:
+ yuque.status==='disconnected'?'<p class="subdued">连接后可浏览知识库目录，并在语雀打开文档。</p>':
+ `<p class="subdued">已连接 · ${esc(yuque.name)}</p>${current?`<button class="text-btn" data-action="yuque-back">返回知识库</button>
+ <h3>${esc(current.name)}</h3>${yuque.docs.map((doc,index)=>`<div class="file-row">${glyph('file')}<button class="text-btn" data-action="yuque-open" data-item="${index}">${esc(doc.title)}</button></div>`).join('')||'<p class="empty">暂无文档</p>'}
+ ${yuque.more?'<button class="text-btn" data-action="yuque-more">加载更多文档</button>':''}`:
+ `${yuque.repos.map((book,index)=>`<div class="file-row">${glyph('book')}<button class="text-btn" data-action="yuque-book" data-item="${index}">${esc(book.name)}</button></div>`).join('')||'<p class="empty">暂无可读取的知识库</p>'}
+ ${yuque.moreRepos?'<button class="text-btn" data-action="yuque-more-repos">加载更多知识库</button>':''}`}`;
+ return `<section class="panel"><div class="panel-head"><h2>语雀知识库</h2>${desktop?`<button class="btn" data-action="yuque-connect">${connected?'连接设置':'连接语雀'}</button>`:''}</div><div class="panel-body">${body}</div></section>`;
+}
+async function loadYuque(){
+ if(!desktop?.yuque)return;
+ yuque={status:'loading',repos:[],docs:[]};render();
+ try{
+  const data=await desktop.yuque('status');
+  yuque={...data,status:data.connected?'connected':'disconnected',docs:[]};
+ }catch(err){yuque={status:'error',message:err.message,repos:[],docs:[]}}
+ render();
+}
+function yuqueDialog(){
+ modal('连接语雀',`<p class="subdued">在语雀个人设置中创建 API Token，粘贴到这里。工作台通过语雀官方接口读取知识库和文档列表。</p>
+ <button type="button" class="text-btn" data-action="yuque-settings">打开语雀 Token 设置</button>
+ <label>个人 API Token<input type="password" name="token" required autocomplete="off" maxlength="512" placeholder="粘贴 Token"></label>
+ ${yuque.status!=='disconnected'?'<button type="button" class="text-btn danger" data-action="yuque-disconnect">断开连接</button>':''}`,
+ async values=>{
+  const data=await desktop.yuque('connect',{token:values.get('token').trim()});
+  yuque={...data,status:'connected',docs:[]};render();toast('已连接语雀');
+ },'验证并连接');
+}
+async function yuqueDocs(book,append=false){
+ if(!book)return;
+ const data=await desktop.yuque('docs',{id:book.id,offset:append?yuque.nextOffset:0});
+ yuque={...yuque,book,docs:append?[...yuque.docs,...data.docs]:data.docs,more:data.more,nextOffset:data.nextOffset};
+ render();
+}
+
+function render(){
+ if(!store)return;
+ publishWidget();
+ if(globalThis.rixuPaperReader?.isOpen())return;
+ el('#crumb').textContent=views[view];
+ document.querySelector('.crumb .icon').innerHTML=icon(viewIcons[view]);
+ el('#top-date').textContent=longDate(today());
+ el('#storage-label').textContent=directory?directory.name:desktop?'电脑默认数据目录':'浏览器本地空间';
+ document.querySelectorAll('nav [data-view]').forEach(b=>b.dataset.view===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const daily=tasks.filter(t=>inRange(t,selected));
+ const dayFiles=files.filter(f=>f.date===selected);
+ const metrics=[['list',daily.length,'当日任务'],['check',daily.filter(t=>t.done).length,'已完成'],['folder',dayFiles.length,'归档文件']];
+ const title=selected===today()?'今日工作台':'每日工作台';
+ const [quote,quoteSource]=quoteForDay(new Date());
+ const main=`<section class="hero workbench-hero"><div class="scene-hero" aria-hidden="true"><div class="scene-picture"></div><div class="scene-train"><i></i><i></i><i></i></div></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="ridge"></div><div class="ridge second"></div><div class="hill two"></div><div class="hill"></div><div class="hill three"></div></div><div><time datetime="${selected}">${asDate(selected).getFullYear()}年 · ${longDate(selected)}</time><h1>${title}</h1><figure class="cover-quote"><blockquote id="cover-quote">${esc(quote)}</blockquote><figcaption id="cover-quote-source">—— ${esc(quoteSource)}</figcaption></figure></div></section>
+ <section class="metrics" aria-label="当日统计">${metrics.map(([i,n,label])=>`<div class="metric" ${i==='check'?'data-ticket-wallet':''}>${glyph(i)}<div><strong>${n}</strong><span>${label}</span></div></div>`).join('')}</section>
+ <div class="columns"><div class="stack">${taskPanel(daily)}${sample&&daily.some(t=>t.demo)?`<div class="sample">含示例任务 · <button class="text-btn" data-action="clear-demo">移除示例</button></div>`:''}</div><div class="stack">${calendarPanel()}${filePanel(dayFiles)}</div></div>`;
+ const html={desk:main,research:researchPanel(),papers:paperPanel(),calendar:`<div class="stack">${calendarPanel(true)}${taskPanel(daily)}</div>`,files:filePanel((filter==='selected'?dayFiles:files).filter(f=>f.section!==paperSection),true),trash:`<section class="panel wide"><div class="panel-head"><div><h2>回收站</h2><p>移除的文件可恢复到原目录、日期和分区</p></div></div><div class="panel-body">${fileRows(trash,true)||'<div class="empty motion-empty trash-empty"><span class="icon">'+icon('trash')+'</span><span>回收站是空的</span><button class="btn" data-view="files">打开文件管理</button></div>'}</div></section>`};
+ el('#view').innerHTML=html[view];el('#view').removeAttribute('aria-busy');
+ const filterControl=el('#file-filter');
+ if(filterControl)filterControl.onchange=e=>{filter=e.target.value;render()};
+ const folders=el('[data-folder-filter]');
+ if(folders)folders.onchange=()=>{
+  const area=folders.dataset.folderFilter;
+  folderFilters[area]=folders.value===''?null:folders.value==='0'?'':shelves[area][Number(folders.value)-1];
+  render();
+ };
+}
+async function chooseDirectory(){
+ if(desktop){
+  const root=await desktop.choose();
+  if(!root)return;
+  const handle=nativeDirectory(root);
+  await activate(handle,handle);
+  el('#dialog').close();toast('已打开电脑上的工作目录');
+  return;
+ }
+ if(!window.showDirectoryPicker)throw new Error('此浏览器无法授权磁盘目录。请在桌面版 Chrome 或 Edge 中打开。');
+ const handle=await showDirectoryPicker({mode:'readwrite',id:'rixu-workspace'});
+ await activate(handle,handle);
+ await config('readwrite',s=>s.put(handle,'directory')).catch(()=>{});
+ el('#dialog').close();toast('已打开电脑上的工作目录');
+}
+function nativeDirectory(root,parts=[]){
+ const call=async(action,tail=[],data)=>{
+  const result=await desktop.file({action,root:root.id,parts:[...parts,...tail],data});
+  if(result.error)throw new DOMException(result.error.message,result.error.name);
+  return result.value;
+ };
+ function fileHandle(name){
+  return {kind:'file',name,
+   async getFile(){return new File([await call('read',[name])],name)},
+   async createWritable(){
+    let data;
+    return {async write(value){
+     data=value instanceof Blob?await value.arrayBuffer():new TextEncoder().encode(value);
+    },async close(){await call('write',[name],data)},async abort(){data=undefined}};
+   }};
+ }
+ return {kind:'directory',name:parts.at(-1)||root.name,
+  async getDirectoryHandle(name,{create=false}={}){
+   await call('directory',[name],create);return nativeDirectory(root,[...parts,name]);
+  },
+  async getFileHandle(name,{create=false}={}){
+   await call('file',[name],create);return fileHandle(name);
+  },
+  async removeEntry(name,{recursive=false}={}){await call('remove',[name],recursive)},
+  async *entries(){
+   for(const item of await call('list')){
+    yield [item.name,item.kind==='directory'?nativeDirectory(root,[...parts,item.name]):fileHandle(item.name)];
+   }
+  }};
+}
+async function openBrowserStore(){
+ if(desktop){await activate(nativeDirectory(await desktop.defaultFolder()),null);return}
+ if(!navigator.storage?.getDirectory)throw new Error('当前浏览器无法访问本地存储。请使用新版桌面 Chrome 或 Edge。');
+ await activate(await navigator.storage.getDirectory(),null);
+}
+function storageDialog(){
+ const localLink=location.protocol.startsWith('http')?'<a class="btn" href="../demo-local.zip" download="demo-local.zip">下载离线版</a>':'';
+ modal('本地存储',`<p class="subdued">当前空间 · ${esc(directory?.name||(desktop?'电脑默认数据目录':'浏览器本地空间'))}</p><p>选择电脑上的文件夹后，任务和导入的文件会写入其中的「日序工作台」目录。切换目录将打开该目录自己的数据。</p><p class="subdued">文件按「文件 / 日期 / 分区」存放。回收站中的文件保存在「回收站」目录。</p><div class="actions">${localLink}${directory?'<button type="button" class="btn" data-action="browser-store">'+(desktop?'打开默认数据目录':'打开浏览器空间')+'</button>':''}<button type="button" class="btn primary" data-action="choose-directory">选择电脑文件夹</button></div>`);
+}
+function shelfPath(area,shelf){
+ return area==='papers'?[paperSection,...(shelf?[shelf]:[])]:['文件',...(shelf?[categoryArea,shelf]:[])];
+}
+function destinationFor(date,section,shelf=''){
+ const area=areaFor(section);
+ return getDir(store,[...shelfPath(area,shelf),...(area==='files'?[date,section]:[])],true);
+}
+function shelfOptions(section,shelf=''){
+ return '<option value="">默认目录</option>'+shelves[areaFor(section)]
+  .map(name=>`<option value="${esc(name)}" ${name===shelf?'selected':''}>${esc(name)}</option>`).join('');
+}
+function tieShelf(section,shelf){
+ section.addEventListener('change',()=>{shelf.innerHTML=shelfOptions(section.value,folderFilters[areaFor(section.value)])});
+}
+function folderDialog(area){
+ modal(area==='papers'?'新建论文目录':'新建文件目录','<label>目录名<input name="name" required maxlength="64" placeholder="例如：综述、实验数据"></label>',async values=>{
+  const name=values.get('name').trim();
+  if(!validFileName(name)||/[\u0000-\u001f]/.test(name)||/^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i.test(name))throw new Error('请输入有效的目录名。');
+  if(shelves[area].some(existing=>existing.toLowerCase()===name.toLowerCase()))throw new Error('已存在同名目录。');
+  await getDir(store,shelfPath(area,name),true);
+  folderFilters[area]=name;
+  await refresh();
+  toast('目录已创建');
+ },'创建目录');
+}
+const optionList=(current)=>fileSections.map(name=>`<option ${name===current?'selected':''}>${name}</option>`).join('');
+const desktop=window.rixuDesktop;
+let widgetOpenRequested=false;
+function widgetState(){
+ const now=new Date(), day=iso(now), [quote,source]=quoteForDay(now);
+ const current=tasks.filter(task=>inRange(task,day));
+ const ordered=priorities.flatMap(({name})=>current.filter(task=>taskPriority(task)===name));
+ return {quote,source,dateLabel:longDate(day),tasks:ordered.map(task=>({
+  id:task.id,title:task.title,done:Boolean(task.done),section:taskPriority(task),topic:taskTopic(task)
+ }))};
+}
+function publishWidget(){
+ if(widgetOpenRequested&&store&&desktop?.widget)desktop.widget.publish(widgetState()).catch(()=>{});
+}
+desktop?.widget?.onToggle(id=>{
+ if(!store||operation){publishWidget();return}
+ const task=tasks.find(entry=>entry.id===id&&inRange(entry,today()));
+ if(!task){publishWidget();return}
+ run(async()=>{
+  try{await saveTasks(tasks.map(entry=>entry===task?{...entry,done:!entry.done}:entry))}
+  finally{publishWidget()}
+ });
+});
+if(desktop?.widget)el('.widget-launch').hidden=false;
+const localAI=Boolean(desktop)||['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&location.protocol==='http:';
+function ruleCategory(name,fallback){
+ if(/论文|文献|paper|arxiv|journal|doi|\.bib$/i.test(name))return paperSection;
+ if(/英语|英文|雅思|托福|单词|词汇|english|ielts|toefl|vocab/i.test(name))return '英语';
+ if(/科研|实验|课题|数据集|research|experiment|dataset/i.test(name))return '科研';
+ if(/学习|课程|笔记|教材|讲义|作业|lecture|course|homework|notes/i.test(name))return '学习';
+ return fallback;
+}
+async function aiRequest(path,payload){
+ if(desktop)return desktop.ai(path,payload);
+ if(!localAI)throw new Error('请通过本地启动器打开工作台。');
+ const response=await fetch(path,{method:payload?'POST':'GET',headers:payload?{'Content-Type':'application/json'}:{},
+  body:payload?JSON.stringify(payload):undefined,signal:AbortSignal.timeout(payload?95000:4000)});
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error||'无法连接本机 Ollama');
+ return data;
+}
+function aiSettings(){
+ const link=location.protocol.startsWith('http')?'<a class="btn" href="../demo-local.zip" download>下载本地 AI 版</a>':'';
+ const instructions=`<p>本机 Ollama 根据文件名和扩展名给出归档建议。导入前可逐项修改。</p><p class="subdued">安装 Ollama 后选择一个本地模型，例如 <code>ollama pull qwen2.5:3b</code>。解压本地 AI 版，运行 <code>python serve.py --local</code>，再用桌面浏览器打开 <code>http://127.0.0.1:3000</code>。</p>`;
+ modal('AI 分类设置',(desktop?'<p>启动 Ollama 并下载本地模型，例如 <code>ollama pull qwen2.5:3b</code>。工作台只将文件名交给本机模型。</p>':instructions)+`<div class="actions">${link}</div>`+(localAI?
+  '<label>本机模型<select name="model"><option value="">正在读取本机模型…</option></select></label><p class="subdued" id="ai-status" role="status"></p>':
+  '<p class="subdued">当前页面可使用关键词规则。通过本地启动器打开后可以连接 Ollama。</p>'),
+  localAI?async values=>{
+   const model=values.get('model');
+   if(!model)throw new Error('请选择一个已安装的模型。');
+   localStorage.setItem('rixu-model',model);toast('已启用本机 AI 分类');
+  }:null);
+ if(localAI)aiRequest('/api/models').then(data=>{
+  const select=el('#dialog select[name="model"]');
+  if(!select)return;
+  select.replaceChildren(new Option('选择已安装的模型',''),...data.models.map(name=>new Option(name,name)));
+  select.value=localStorage.getItem('rixu-model')||'';
+  el('#ai-status').textContent=data.models.length?'已连接本机 Ollama。':'Ollama 中还没有可用的本地模型。';
+ }).catch(err=>{
+  const status=el('#ai-status');
+  if(status)status.textContent=err.message;
+ });
+}
+function importDialog(papers=false){
+ const fallback=papers?paperSection:view==='research'?'科研':sections[0].name;
+ const model=localAI?localStorage.getItem('rixu-model'):'';
+ modal(papers?'导入常用论文':'导入本地文件',`<label>文件<input type="file" name="uploads" required multiple></label>${datesFor(selected)}
+ <label>分类方式<select name="strategy">${model?'<option value="ai">本机 AI 分类</option>':''}<option value="manual">手动指定</option><option value="rules">关键词规则</option></select></label>
+ <label>默认位置<select name="section">${optionList(fallback)}</select></label>`,
+ async values=>{
+  const uploads=values.getAll('uploads'), date=values.get('date'), section=values.get('section'), strategy=values.get('strategy');
+  let suggestions=uploads.map(file=>strategy==='rules'?ruleCategory(file.name,section):section);
+  if(strategy==='ai'){
+   const submit=el('#dialog button[type="submit"]');
+   submit.disabled=true;submit.textContent='正在本机分类…';
+   try{
+    for(let start=0;start<uploads.length;start+=20){
+     const batch=uploads.slice(start,start+20);
+     const data=await aiRequest('/api/classify',{model,names:batch.map(file=>file.name)});
+     batch.forEach((_,index)=>{const choice=data.categories[index];if(fileSections.includes(choice))suggestions[start+index]=choice});
+    }
+   }finally{submit.disabled=false;submit.textContent='下一步'}
+  }
+  return ()=>confirmImport(uploads,date,suggestions);
+ },'下一步');
+}
+function confirmImport(uploads,date,suggestions){
+ modal('确认归档位置',`<p class="subdued">日期 ${esc(date)} · 常用论文库按文件名存放。</p><div class="import-rows">
+ ${uploads.map((file,index)=>`<div class="import-file"><strong>${esc(file.name)}</strong><label>分区<select name="target-${index}">${optionList(suggestions[index])}</select></label><label>目录<select name="shelf-${index}">${shelfOptions(suggestions[index],folderFilters[areaFor(suggestions[index])])}</select></label></div>`).join('')}</div>`,
+ async values=>{
+  let copied=0;
+  try{
+   for(const [index,file] of uploads.entries()){
+    await archiveLocalFile(file,{date,section:values.get('target-'+index),shelf:values.get('shelf-'+index)});
+    copied++;
+   }
+  }finally{await refresh()}
+  toast(`已导入 ${copied} 个文件`);
+ },'确认归档');
+ uploads.forEach((_,index)=>tieShelf(el(`#dialog select[name="target-${index}"]`),el(`#dialog select[name="shelf-${index}"]`)));
+}
+async function archiveLocalFile(file,destination){
+ const parent=await destinationFor(destination.date,destination.section,destination.shelf);
+ const name=await uniqueName(parent,file.name);
+ try{await write(parent,name,file)}
+ catch(err){await parent.removeEntry(name).catch(()=>{});throw err}
+}
+function isFileDrag(event){return event.dataTransfer?.types.includes('Files')}
+function acceptsDrop(event){
+ return store&&!operation&&!el('#dialog').open?event.target.closest('[data-file-drop]'):null;
+}
+let activeDrop=null, dropTimer;
+function paintDrop(zone){
+ if(zone===activeDrop)return;
+ activeDrop?.classList.remove('file-drop-active');
+ activeDrop=zone;
+ activeDrop?.classList.add('file-drop-active');
+}
+document.addEventListener('dragover',event=>{
+ if(!isFileDrag(event))return;
+ event.preventDefault();
+ const zone=acceptsDrop(event);
+ event.dataTransfer.dropEffect=zone?'copy':'none';
+ paintDrop(zone);
+ clearTimeout(dropTimer);
+ if(zone)dropTimer=setTimeout(()=>paintDrop(null),500);
+});
+document.addEventListener('dragleave',event=>{
+ if(activeDrop&&(!event.relatedTarget||!activeDrop.contains(event.relatedTarget)))paintDrop(null);
+});
+document.addEventListener('drop',event=>{
+ if(!isFileDrag(event))return;
+ event.preventDefault();
+ clearTimeout(dropTimer);
+ paintDrop(null);
+ const zone=acceptsDrop(event);
+ if(!zone)return;
+ const destination=dropDestination(zone.dataset.fileDrop);
+ const items=Array.from(event.dataTransfer.items||[]).filter(item=>item.kind==='file');
+ const uploads=[];
+ let folders=0;
+ if(items.length){
+  for(const item of items){
+   if(item.webkitGetAsEntry?.()?.isDirectory){folders++;continue}
+   const file=item.getAsFile();
+   if(file)uploads.push(file);
+  }
+ }else uploads.push(...event.dataTransfer.files);
+ if(!uploads.length){
+  toast(folders?'请打开文件夹，拖入里面的文件。':'未检测到可导入的文件。');
+  return;
+ }
+ run(async()=>{
+  let saved=0;
+  const failures=[];
+  toast('正在复制 '+uploads.length+' 个文件…');
+  try{
+   for(const file of uploads){
+    try{await archiveLocalFile(file,destination);saved++}
+    catch(err){failures.push({name:file.name,message:err.message||'写入失败'})}
+   }
+  }finally{await refresh()}
+  const details=failures.length?'；'+failures.length+' 个失败（'+failures[0].name+'：'+failures[0].message+'）':'';
+  toast('已归档 '+saved+' 个文件'+(folders?'；已跳过 '+folders+' 个文件夹':'')+details);
+ });
+});
+
+function validFileName(name){
+ return name&&name!=='.'&&name!=='..'&&!/[\\/:*?"<>|]/.test(name)&&!/[. ]$/.test(name);
+}
+function moveDialog(file){
+ modal('移动或重命名',`<label>文件名<input name="name" required value="${esc(file.name)}" maxlength="240"></label>${datesFor(file.date||selected)}<label>归档位置<select name="section">${optionList(file.section)}</select></label><label>目录<select name="shelf">${shelfOptions(file.section,file.shelf)}</select></label>`,async values=>{
+  const name=values.get('name').trim(), section=values.get('section'), shelf=values.get('shelf'), date=section===paperSection?'':values.get('date');
+  if(!validFileName(name))throw new Error('请输入有效的文件名。');
+  if(name===file.name&&date===file.date&&section===file.section&&shelf===(file.shelf||''))return;
+  const destination=await destinationFor(date,section,shelf);
+  const finalName=await transfer(file.parent,file.name,destination,name);
+  await refresh();toast(`已保存 · ${finalName}`);
+ });
+ tieShelf(el('#dialog select[name="section"]'),el('#dialog select[name="shelf"]'));
+}
+async function discard(file){
+ const bin=await getDir(store,['回收站']);
+ const id=crypto.randomUUID();
+ const entry=await getDir(bin,[id],true);
+ try{
+  await writeJson(entry,'位置.json',{date:file.date,section:file.section,shelf:file.shelf||'',deletedAt:Date.now()});
+  await transfer(file.parent,file.name,await getDir(entry,['内容'],true),file.name);
+ }catch(err){await bin.removeEntry(id,{recursive:true}).catch(()=>{});throw err}
+ await refresh();toast('文件已移入回收站');
+}
+async function restore(file){
+ const parent=await destinationFor(file.date,file.section,file.shelf);
+ const name=await transfer(file.parent,file.name,parent,file.name);
+ const bin=await getDir(store,['回收站']);
+ await bin.removeEntry(file.id,{recursive:true}).catch(()=>{});
+ await refresh();toast(`已恢复 · ${name}`);
+}
+async function download(file){
+ const url=URL.createObjectURL(await file.handle.getFile());
+ const link=document.createElement('a');
+ link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+document.querySelectorAll('[data-icon]').forEach(node=>node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)));
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action],button[data-view]');
+ if(!b)return;
+ const key=b.dataset.action;
+ if(key==='close'){el('#dialog').close();return}
+ if(!store&&!['storage','choose-directory','ai-settings','scenery'].includes(key))return;
+ if(b.dataset.view){
+  const target=b.dataset.view;
+  if(target===view&&!globalThis.rixuPaperReader?.isOpen())return;
+  const update=()=>{globalThis.rixuPaperReader?.close();view=target;render();if(target==='research'&&yuque.status==='idle')loadYuque()};
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const rect=b.getBoundingClientRect();
+   document.documentElement.style.setProperty('--iris-x',rect.left+rect.width/2+'px');
+   document.documentElement.style.setProperty('--iris-y',rect.top+rect.height/2+'px');
+   document.startViewTransition(update);
+  }else update();
+  return;
+ }
+ const task=tasks.find(t=>t.id===b.dataset.id);
+ const file=files[Number(b.dataset.index)], deleted=trash[Number(b.dataset.index)];
+ switch(key){
+  case 'storage':storageDialog();break;
+  case 'choose-directory':run(chooseDirectory);break;
+  case 'browser-store':run(async()=>{await openBrowserStore();if(desktop)await desktop.reset();else await config('readwrite',s=>s.delete('directory')).catch(()=>{});el('#dialog').close()});break;
+  case 'add':taskDialog(null,b.dataset.section,b.dataset.topic);break;
+  case 'stickers':stickerDialog(selected);break;
+  case 'edit':if(task)taskDialog(task);break;
+  case 'delete-task':if(task)modal('删除任务',`<p>删除「${esc(task.title)}」？</p>`,async()=>{await saveTasks(tasks.filter(t=>t.id!==task.id));toast('任务已删除')},'删除');break;
+  case 'clear-demo':run(async()=>{await saveTasks(tasks.filter(t=>!t.demo));sample=false;render();toast('示例任务已移除')});break;
+  case 'prev':case 'next':month=new Date(month.getFullYear(),month.getMonth()+(key==='prev'?-1:1),1);render();break;
+  case 'date':selected=b.dataset.date;month=asDate(selected);render();break;
+  case 'today':selected=today();month=asDate(selected);render();break;
+  case 'yuque-connect':yuqueDialog();break;
+  case 'yuque-settings':run(()=>desktop.yuque('settings'));break;
+  case 'yuque-refresh':run(loadYuque);break;
+  case 'yuque-disconnect':run(async()=>{await desktop.yuque('disconnect');yuque={status:'disconnected',repos:[],docs:[]};el('#dialog').close();render();toast('已断开语雀连接')});break;
+  case 'yuque-book':run(()=>yuqueDocs(yuque.repos[Number(b.dataset.item)]));break;
+  case 'yuque-more':run(()=>yuqueDocs(yuque.book,true));break;
+  case 'yuque-more-repos':run(async()=>{
+   const data=await desktop.yuque('repos',{offset:yuque.nextRepoOffset});
+   yuque={...yuque,repos:[...yuque.repos,...data.repos],moreRepos:data.moreRepos,nextRepoOffset:data.nextRepoOffset};render();
+  });break;
+  case 'yuque-back':yuque={...yuque,book:null,docs:[]};render();break;
+  case 'yuque-open':run(()=>desktop.yuque('open',{id:yuque.book.id,slug:yuque.docs[Number(b.dataset.item)]?.slug}));break;
+  case 'new-folder':folderDialog(b.dataset.area);break;
+  case 'import':importDialog(view==='papers');break;
+  case 'ai-settings':aiSettings();break;
+  case 'desktop-widget':
+   if(desktop?.widget)run(async()=>{
+    widgetOpenRequested=true;
+    await desktop.widget.open(widgetState());
+    toast('桌面浮窗已打开');
+   });
+   break;
+  case 'scenery':sceneryDialog();break;
+  case 'reference-library':if(globalThis.rixuReferences)run(()=>globalThis.rixuReferences.library());break;
+  case 'paper-reference':run(()=>globalThis.rixuReferences.editFile(file));break;
+  case 'paper-read':run(()=>globalThis.rixuPaperReader.open(file));break;
+  case 'download':run(()=>download(b.dataset.deleted==='true'?deleted:file));break;
+  case 'move':if(file)moveDialog(file);break;
+  case 'discard':if(file)run(()=>discard(file));break;
+  case 'restore':if(deleted)run(()=>restore(deleted));break;
+  case 'purge':if(deleted)modal('永久删除文件',`<p class="danger">「${esc(deleted.name)}」将从工作台的回收站彻底删除，此操作无法撤销。</p>`,async()=>{
+   const bin=await getDir(store,['回收站']);await bin.removeEntry(deleted.id,{recursive:true});await refresh();toast('文件已永久删除');
+  },'永久删除');break;
+ }
+});
+const sceneryChoices=[
+ ['rail','晴空慢车'],['orchard','果园邮筒'],['lake','湖畔晚霞'],['mist','晨雾山谷'],['classic','原版暖色']
+];
+function sceneryDialog(){
+ const root=document.documentElement, dialog=el('#dialog');
+ const choices=sceneryChoices.map(([id,label])=>`<label class="scenery-choice">
+ <input type="radio" name="scenery" value="${id}" ${root.dataset.scenery===id?'checked':''}>
+ <span class="scenery-card"><span class="scene-preview" data-scene="${id}" aria-hidden="true"></span><strong class="scene-name">${label}</strong></span>
+ </label>`).join('');
+ modal('更换背景',`<div class="scenery-grid" aria-label="背景选项">${choices}</div>
+ <label class="scenery-motion"><input type="checkbox" name="sceneryMotion" ${root.dataset.sceneryMotion!=='off'?'checked':''}>背景与收票动效</label>`,async values=>{
+  root.dataset.scenery=values.get('scenery');
+  root.dataset.sceneryMotion=values.has('sceneryMotion')?'on':'off';
+  try{
+   localStorage.setItem('rixu-scenery',root.dataset.scenery);
+   localStorage.setItem('rixu-scenery-motion',root.dataset.sceneryMotion);
+  }catch{}
+  toast('背景已应用');
+ },'应用背景');
+ dialog.classList.add('scenery-dialog');
+ dialog.addEventListener('close',()=>dialog.classList.remove('scenery-dialog'),{once:true});
+}
+function ticketFlight(rect){
+ const root=document.documentElement;
+ if(root.dataset.scenery==='classic'||root.dataset.sceneryMotion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const slot=el('[data-ticket-wallet] .icon');
+ if(!slot)return;
+ const destination=slot.getBoundingClientRect();
+ if(destination.bottom<0||destination.top>innerHeight)return;
+ const ticket=document.createElement('span');
+ ticket.className='ticket-flight';ticket.textContent='🎫';ticket.setAttribute('aria-hidden','true');
+ const startX=rect.left+rect.width/2,startY=rect.top+rect.height/2;
+ ticket.style.left=startX-17+'px';ticket.style.top=startY-11+'px';
+ document.body.append(ticket);
+ const dx=destination.left+destination.width/2-startX,dy=destination.top+destination.height/2-startY;
+ const fly=ticket.animate([
+  {transform:'translate(0,0) rotate(-14deg) scale(.7)',opacity:0},
+  {transform:`translate(${dx*.28}px,${dy*.28-28}px) rotate(-9deg)`,opacity:1,offset:.28},
+  {transform:`translate(${dx}px,${dy}px) rotate(5deg) scale(.4)`,opacity:.03}
+ ],{duration:720,easing:'cubic-bezier(.35,.12,.38,1)',fill:'both'});
+ fly.finished.catch(()=>{}).finally(()=>ticket.remove());
+}
+function celebrate(rect){
+ ticketFlight(rect);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const layer=document.createElement('div');
+ layer.className='particle-layer';layer.setAttribute('aria-hidden','true');
+ document.body.append(layer);
+ const colors=['#5b85a9','#c96b59','#ddb25b','#69a28d'];
+ for(let index=0;index<28;index++){
+  const particle=document.createElement('i'), size=4+Math.random()*5;
+  const vx=(Math.random()-.5)*280, vy=-145-Math.random()*175;
+  particle.style.cssText=`left:${rect.left+rect.width/2}px;top:${rect.bottom}px;--size:${size}px;--color:${colors[index%4]};border-radius:${index%3===0?'50%':'2px'}`;
+  layer.append(particle);
+  const frames=Array.from({length:13},(_,step)=>{
+   const t=step/12, deltaY=vy*t+255*t*t;
+   return {transform:`translate(${vx*t}px,${deltaY}px) rotate(${vx*t*2}deg) scale(${1.15-.45*t})`,opacity:t<.08?t/.08:Math.min(1,(1-t)/.3)};
+  });
+  particle.animate(frames,{duration:1060+Math.random()*380,delay:Math.random()*50,fill:'both'});
+ }
+ setTimeout(()=>layer.remove(),1500);
+}
+document.addEventListener('change',e=>{
+ if(!e.target.matches('[data-task]'))return;
+ const {task}=e.target.dataset, checked=e.target.checked, rect=e.target.getBoundingClientRect();
+ if(operation){render();return}
+ run(async()=>{try{await saveTasks(tasks.map(t=>t.id===task?{...t,done:checked}:t));if(checked)celebrate(rect);toast(checked?'已标记完成':'已标记为未完成')}catch(err){render();throw err}});
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDailyQuote()});
+window.addEventListener('focus',refreshDailyQuote);
+refreshDailyQuote();
+(async()=>{
+ try{
+  if(desktop){
+   const root=await desktop.savedFolder();
+   if(root){const handle=nativeDirectory(root);await activate(handle,handle)}
+   else await openBrowserStore();
+   return;
+  }
+  const saved=await config('readonly',s=>s.get('directory')).catch(()=>null);
+  if(saved&&await saved.queryPermission({mode:'readwrite'})==='granted'){await activate(saved,saved);return}
+  await openBrowserStore();
+  if(saved){
+   const message=el('#notice');
+   message.textContent='电脑文件夹需要重新授权。请在左下角「本地存储」中重新选择原目录。';
+   message.hidden=false;
+   el('#dialog').addEventListener('close',()=>{if(directory)message.hidden=true});
+  }
+ }catch(err){
+  el('#notice').textContent=err.message;el('#notice').hidden=false;el('#view').removeAttribute('aria-busy');
+ }
+})();
+</script>
+<script src="./reader.js"></script>
+<script src="./references.js"></script>
+<!-- Chinese Poetry corpus notice for excerpts used on the cover.
+The MIT License (MIT)
+
+Copyright (c) 2016 JackeyGao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+</body>
+</html>

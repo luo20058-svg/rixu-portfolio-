@@ -1,0 +1,8 @@
+Citation formatting uses citeproc-js 2.4.63, copyright (c) 2009–2019 Frank Bennett.
+Source: https://github.com/Juris-M/citeproc-js
+The unmodified npm source is bundled separately as citeproc_commonjs.js under CPAL 1.0.
+The application loads this file as a separate library.
+CSL styles and locales: Citation Style Language project, with original author and licensing metadata.
+https://github.com/citation-style-language/styles
+https://github.com/citation-style-language/locales
+Style files: CC BY-SA 3.0. See the embedded rights elements and license text.
