@@ -1,0 +1,18 @@
+日序 · 本地科研工作台 · 产品作品集（2.2.0）
+
+阅读顺序
+1. 双击 index.html 浏览网页版作品集，或打开 portfolio.pdf。
+2. overview.pdf 是可单独发送的一页产品介绍。
+3. demo.mp4 是约 68 秒演示，带中文字幕。sample-paper.pdf 为虚构元数据的示例论文。
+
+运行 Demo
+1. 解压「demo-local.zip」。
+2. 在解压目录运行 python serve.py --local（也可使用 python3）。
+3. 打开 http://127.0.0.1:3000，进入今日工作台。基本任务、拖放、PDF 阅读、文献档案及引用流程可离线试用。
+4. 如需体验 AI，请另行启动本机 Ollama 并在日序里选择模型。
+5. Windows 安装包通过作品集内的安装入口获取。网页版 Demo 没有独立桌面浮窗。
+
+证据与边界
+需求来自项目对话；示例任务和论文为演示数据。
+现有测试来自 Chromium 和 Linux Electron，部分 AI 流程使用模拟 Ollama。
+Windows 实机试装和 Zotero → Word 联动尚未完成。
