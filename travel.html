@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Story Journal · 产品案例</title>
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header class="site-head"><a href="./" class="brand">← 作品集首页</a><nav aria-label="案例导航"><a href="#design">设计</a><a href="#validation">验证</a><a href="https://github.com/luo20058-svg/story">GitHub 源码</a></nav></header>
+  <main class="wrap case">
+    <header class="intro">
+      <p class="category">自由行与同行记录 · 开源二次开发</p>
+      <h1>Travel Story Journal<br>旅行手账</h1>
+      <p>出发前安排路线，途中一起补记录，结束后把愿意分享的片段做成可沿地图播放的手账。</p>
+    </header>
+    <figure class="case-image"><img src="travel-preview.webp" alt="成都示例手账的真实页面截图，左侧为路线地图，右侧为景点记录和播放控制"><figcaption>成都三日游 · 示例数据 · 手账播放页</figcaption></figure>
+    <section id="design">
+      <h2>我加入的设计</h2>
+      <dl class="decisions">
+        <div><dt>旅前 · 保住已经定好的安排</dt><dd>自动规划按目的地、兴趣和节奏推荐景点，尽量把相近地点排在同一天。系统保留已锁定的预约，并在预览中给出交通和停留时间估算。</dd></div>
+        <div><dt>途中 · 让同行人补上自己的记录</dt><dd>邀请链接允许同行人向指定景点写文字、上传照片或视频。发起人掌握邀请的撤销权。</dd></div>
+        <div><dt>旅后 · 把分享范围交给发起人</dt><dd>发布时可选择标题、封面、景点和素材。新发布默认排除住宿，文字与素材由发起人主动选入。</dd></div>
+        <div><dt>视觉 · 让每个目的地有自己的辨识度</dt><dd>把通用足迹旗子换成城市代表物，并用竹绿、湖青、玫瑰红等城市色区分行程卡片和手账。</dd></div>
+      </dl>
+    </section>
+    <section id="validation"><h2>实现与验证</h2><p>用手机尺寸的浏览器走查预约保留、同行提交与撤销、精选发布和城市主题，并验证未选素材无法通过分享链接读取。交通时间为规划估算，实际以地图和当地交通为准。</p><p>通过 GitHub 仓库可查看完整代码和本地运行说明。编辑、上传与发布依赖 Next.js 服务端。</p><div class="actions"><a class="primary" href="https://github.com/luo20058-svg/story">查看源码与运行说明</a><a href="./">返回全部作品</a></div></section>
+    <section><h2>上游来源</h2><p>本案例基于王不二丶bOol 的 Travel Story 二次开发，沿用原项目的地图行程、素材存储和旅行影片能力。源代码仓库保留原作者署名和 MIT 许可证。 <a href="https://github.com/wang-bool/Travel-Story">查看原项目</a></p></section>
+  </main>
+</body>
+</html>
